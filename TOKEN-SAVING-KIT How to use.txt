@@ -1,0 +1,34 @@
+ E:\AI Code\tools\TOKEN-SAVING-KIT.md khi tôi down về và qua máy mới phải làm sao để dùng ?
+
+======Có 3 việc: chép file sang máy mới, cho Claude Code đọc file và tự cài phần dùng chung, rồi cài cho từng dự án. Phần lớn do AI làm, bạn chỉ cần chép file và gõ vài câu lệnh.
+
+======Trước khi rời máy cũ
+1. Push mcp-arc-1-new lên GitHub.
+2. Chép nguyên thư mục E:\AI Code\App manage window. Dự án này chỉ có git trên máy, không có bản trên GitHub.
+3. (Tuỳ chọn) Chép memory của Claude C:\Users\Admin\.claude\projects\E--AI-Code\memory\ sang đúng đường dẫn đó trên máy mới. Kit không chứa phần này.
+
+======Trên máy mới
+1. Cài Claude Code, Git và Node.js. Node.js cần cho hook context-guard và các script đo token.
+2. Chép file vào E:\AI Code\tools\TOKEN-SAVING-KIT.md. Nếu thư mục gốc khác E:\AI Code, hãy nói rõ với AI ở bước 4 để nó sửa đường dẫn trong GEMINI.md / AGENTS.md.
+3. Mở Claude Code ở thư mục gốc:
+cd "E:\AI Code"
+claude
+4. Gõ câu sau một lần cho cả máy:
+   Đọc tools/TOKEN-SAVING-KIT.md và áp dụng phần A + C + D cho máy này
+   AI sẽ tạo:
+   - Phần A: GLOBAL_AI_RULES.md, CLAUDE.md, GEMINI.md, AGENTS.md ở thư mục gốc.
+   - Phần C: tools\claude-agent-kit\ (bộ agent Opus lập kế hoạch, Sonnet làm).
+   - Phần D: skill /tool ở %USERPROFILE%\.claude\skills\tool\SKILL.md.
+
+   File nào đã có thì AI backup trước khi sửa.
+5. Clone hoặc chép các dự án về, rồi với mỗi dự án gõ:
+   Áp dụng phần B của tools/TOKEN-SAVING-KIT.md cho dự án <tên>
+   Dự án nào cũng làm vậy được, không phải lúc nào cũng cần ngay; làm khi bắt đầu làm lại dự án đó là đủ.
+6. Nếu dự án cần bộ agent: nhấp đúp E:\AI Code\tools\claude-agent-kit\setup-agents.cmd rồi chọn thư mục dự án.
+7. Cài các skill SAP cho mcp-arc-1-new:
+powershell -ExecutionPolicy Bypass -File "E:\AI Code\mcp-arc-1-new\tools\install-skills.ps1"
+
+=====Kiểm tra
+Mở phiên Claude Code mới ở E:\AI Code rồi gõ /memory. Nếu thấy GLOBAL_AI_RULES.md có mục 6b. Token economy và gõ /tool nhận lệnh thì đã cài xong.
+
+Phần E (đo lại token) không bắt buộc, khi cần thì bảo AI "áp dụng phần E".
